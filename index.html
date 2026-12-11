@@ -28,7 +28,16 @@
 <style data-8b-part="section:visit">@layer sections{#visit{position:relative;background:var(--color-2);color:var(--color-1);padding:var(--space-2) var(--space-1)}#visit .visit__grid{display:grid;grid-template-columns:minmax(0,0.46fr) minmax(0,0.54fr);gap:3rem clamp(2rem,5vw,5rem);align-items:start}#visit .visit__poster{position:sticky;top:96px;height:min(76svh,760px)}#visit .visit__poster .m-photo-heat{height:100%;--m-photo-heat-at: 0}#visit .visit__poster .m-photo-heat__img,#visit .visit__poster .m-photo-heat__visible{object-position:42% 50%}#visit .visit__poster .m-surface{position:absolute;left:-1px;bottom:-1px;display:grid;gap:0.25rem}#visit .visit__text{display:grid;gap:clamp(2.5rem,5vw,4rem);container-type:inline-size}#visit .visit__name{font-size:min(9rem,100cqi / (var(--len) * 0.41));transform-origin:50% 100%}#visit .visit__address{margin-top:1.2rem;color:var(--color-11);max-width:40ch}#visit .visit__routes{display:grid;border-top:1px solid color-mix(in srgb,var(--color-1) 40%,transparent)}#visit .visit__routes div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:0.9rem 0;border-bottom:1px solid color-mix(in srgb,var(--color-1) 40%,transparent)}#visit .visit__routes dt{padding-top:0.25rem}#visit .visit__routes dd{color:var(--color-11)}#visit .visit__contact{display:grid;gap:0.6rem}#visit .visit__contact a{justify-self:start;font-size:clamp(1.3rem,2.4vw,2rem)}#visit .visit__form{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0.8rem}#visit .visit__form .m-text{grid-column:1 / -1;color:var(--color-11)}@media(max-width:899px){#visit .visit__grid{grid-template-columns:1fr}#visit .visit__poster{position:relative;top:0;height:64svh}}@media(max-width:499px){#visit .visit__routes div{grid-template-columns:1fr;gap:0.3rem}#visit .visit__form{grid-template-columns:1fr}}}</style>
 <style data-8b-part="section:footer">@layer sections{#footer{position:relative;overflow:clip;background:var(--color-1);padding:var(--space-2) var(--space-1) 0;border-top:1px solid var(--color-2)}#footer .footer__top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,0.5fr));gap:2.5rem 2rem;padding-bottom:clamp(3rem,7vw,6rem)}#footer .footer__line{font-size:clamp(1.85rem,4.4vw,4.2rem);max-width:12ch}#footer .footer__col{display:grid;align-content:start;gap:0.7rem}#footer .footer__col .m-text-4{color:var(--color-10)}#footer .footer__legal{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:0.5rem 2rem;color:var(--color-10);font-size:0.875rem}#footer .footer__word{margin:0}@media(max-width:699px){#footer .footer__top{grid-template-columns:1fr 1fr}#footer .footer__line{grid-column:1 / -1}}}</style>
 <link href="assets/favicon.svg" rel="icon" type="image/svg+xml"/><style data-portfolio-overrides="">
-body { --portfolio-sans: "Hubot Sans", "PingFang SC", "Microsoft YaHei", sans-serif; font-family: var(--portfolio-sans); }
+body {
+  --portfolio-sans: "Hubot Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --light-surface: #fff;
+  font-family: var(--portfolio-sans);
+}
+#hero, #nav:not(.is-past-hero) { --light-surface: var(--color-1); }
+body, #hero, #nav, #lineup, #lineup .lineup__poster, #nights, #voices, #faq, #footer,
+.m-surface, .m-btn-2 {
+  background-color: var(--light-surface);
+}
 .m-text, .m-text-3, .m-text-4, .m-text-5, .m-btn, .m-btn-2, .m-field__label,
 .night__times dd, .pass__body li, .faq__item p {
   font-family: var(--portfolio-sans);
@@ -76,6 +85,7 @@ main h2.m-text-2, #voices .voices__quote {
   }
 }
 #lineup .lineup__head h2, #archive .archive__head h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
+#lineup { padding-bottom: 0; }
 #lineup .lineup__name .m-text-3 { font-size: clamp(.95rem, 1.55vw, 1.55rem); overflow-wrap: anywhere; }
 #hero .hero__date {
   display: grid;
@@ -128,8 +138,8 @@ main h2.m-text-2, #voices .voices__quote {
 #contact-feedback:empty { display: none; }
 #contact-feedback { color: var(--color-11); margin-top: -.5rem; }
 .profile-section, .research-record { padding: clamp(4rem, 8vw, 8rem) var(--space-1); }
-.profile-section { background: var(--color-1); color: var(--color-2); border-bottom: 1px solid var(--color-2); }
-.research-record { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: 0; }
+.profile-section { background: var(--light-surface); color: var(--color-2); border-bottom: 1px solid var(--color-2); }
+.research-record { padding-block: clamp(2.5rem, 6vw, 5rem) var(--space-2); color: #fff; }
 .profile-section__head {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
@@ -142,7 +152,7 @@ main h2.m-text-2, #voices .voices__quote {
 .profile-grid { display: grid; gap: 1px; border: 1px solid var(--color-2); background: var(--color-2); }
 .profile-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.profile-card, .profile-disclosure { background: var(--color-1); padding: clamp(1rem, 2.2vw, 2rem); }
+.profile-card, .profile-disclosure { background: var(--light-surface); padding: clamp(1rem, 2.2vw, 2rem); }
 .profile-card h3, .profile-card h4, .profile-timeline h3, .research-record > h3 {
   font-size: clamp(1.15rem, 1.9vw, 1.65rem);
   line-height: 1.35;
@@ -158,6 +168,9 @@ main h2.m-text-2, #voices .voices__quote {
   color: var(--color-10);
 }
 .research-record > h3 { margin-bottom: 1rem; }
+.research-record, .research-record .profile-card { background: #000; }
+.research-record .profile-card p { color: var(--color-11); }
+.research-record .profile-grid { background: #6b6b6b; border-color: #6b6b6b; }
 .profile-disclosure { margin-top: 1rem; border: 1px solid var(--color-2); }
 .profile-disclosure summary { cursor: pointer; font-weight: 650; }
 .profile-courses {
@@ -500,6 +513,14 @@ main h2.m-text-2, #voices .voices__quote {
 <script data-8b-part="scene:footer" data-8b-scene-sections="footer">queueMotion(()=>{gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{const footer=document.getElementById("footer");const letters=footer.querySelectorAll(".footer__word .m-word__l");gsap.timeline({scrollTrigger:{id:"footer",trigger:footer,start:"top bottom",end:"bottom bottom",scrub:true}}).add(effects.melt(letters,.28,1),0)})});</script>
 <script>
 (() => {
+  const nav = document.getElementById("nav");
+  const hero = document.getElementById("hero");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      nav.classList.toggle("is-past-hero", !entry.isIntersecting);
+    }).observe(hero);
+  }
+
   document.querySelector("#education details").addEventListener("toggle", () => {
     requestAnimationFrame(() => window.refreshScroll?.());
   });

@@ -50,7 +50,7 @@ body, #hero, #nav, #lineup, #lineup .lineup__poster, #nights, #voices, #faq, #fo
   font-weight: 550;
   line-height: 1.1;
 }
-main h2.m-text-2, #voices .voices__quote {
+main :is(h2, h3).m-text-2, #voices .voices__quote {
   font-family: var(--portfolio-sans);
   font-weight: 650;
   line-height: 1.15;
@@ -84,7 +84,9 @@ main h2.m-text-2, #voices .voices__quote {
     to { clip-path: inset(0); }
   }
 }
-#lineup .lineup__head h2, #archive .archive__head h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
+#lineup .lineup__head h2, #archive .archive__head h2, .research-record > h3 {
+  font-size: clamp(2rem, 5vw, 4.25rem);
+}
 #lineup { padding-bottom: 0; }
 #lineup .lineup__name .m-text-3 { font-size: clamp(.95rem, 1.55vw, 1.55rem); overflow-wrap: anywhere; }
 #hero .hero__date {
@@ -176,6 +178,18 @@ main h2.m-text-2, #voices .voices__quote {
 #voices .voices__portrait img { object-position: 50% 58%; }
 #visit .visit__name { font-size: clamp(2.4rem, 5.4vw, 5.25rem); }
 #visit .visit__poster .m-photo-heat__img, #visit .visit__poster .m-photo-heat__visible { object-position: 54% 24%; }
+#visit .visit__contact { gap: clamp(.85rem, 1.9vw, 1.45rem); }
+#visit .visit__contact a {
+  font-size: clamp(1.6rem, 3vw, 2.55rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  padding-bottom: .25em;
+}
+#visit .visit__form textarea {
+  min-height: 3rem;
+  padding-block: .65rem;
+  resize: vertical;
+}
 #contact-feedback:empty { display: none; }
 #contact-feedback { color: var(--color-11); margin-top: -.5rem; }
 .profile-section, .research-record { padding: clamp(4rem, 8vw, 8rem) var(--space-1); }
@@ -194,7 +208,7 @@ main h2.m-text-2, #voices .voices__quote {
 .profile-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .profile-card, .profile-disclosure { background: var(--light-surface); padding: clamp(1rem, 2.2vw, 2rem); }
-.profile-card h3, .profile-card h4, .profile-timeline h3, .research-record > h3 {
+.profile-card h3, .profile-card h4, .profile-timeline h3 {
   font-size: clamp(1.15rem, 1.9vw, 1.65rem);
   line-height: 1.35;
   font-weight: 700;
@@ -338,14 +352,14 @@ main h2.m-text-2, #voices .voices__quote {
 <li><span class="m-text-6">1/268</span><span class="m-text-4">本科专业排名</span></li>
 <li><span class="m-text-6">2</span><span class="m-text-4">公开发明专利申请</span></li>
 <li><span class="m-text-6">3</span><span class="m-text-4">工程项目</span></li>
-<li><span class="m-text-6">3</span><span class="m-text-4">实习经历</span></li>
+<li><span class="m-text-6">4</span><span class="m-text-4">实习经历</span></li>
 </ul>
 </div>
 </section><section aria-labelledby="education-title" class="profile-section" id="education"><header class="profile-section__head"><h2 id="education-title">教育背景</h2><p class="m-text">本科主修软件工程，推免后将继续学习控制工程。</p></header><div class="profile-grid profile-grid--two"><article class="profile-card"><p class="profile-card__meta">本科 · 2023.09–2027.06（预计）</p><h3>河南工业大学</h3><p>软件工程 · GPA 4.13/5.0 · 专业排名 1/268</p></article><article class="profile-card"><p class="profile-card__meta">推免去向</p><h3>华中科技大学</h3><p>控制工程</p></article></div><details class="profile-disclosure"><summary>查看主修课程及成绩</summary><ul class="profile-courses"><li><span>程序设计基础</span><strong>97</strong></li><li><span>Java Web 应用程序开发</span><strong>98</strong></li><li><span>软件测试</span><strong>95</strong></li><li><span>线性代数</span><strong>97</strong></li><li><span>机器学习</span><strong>94</strong></li><li><span>面向对象程序设计</span><strong>91</strong></li><li><span>概率论与数理统计</span><strong>93</strong></li><li><span>文献检索</span><strong>95</strong></li><li><span>电路与电子技术</span><strong>93</strong></li><li><span>Linux 基础与应用</span><strong>94</strong></li><li><span>大学物理 A（二）</span><strong>98</strong></li></ul></details></section>
 <section data-8b-section="lineup" id="lineup">
 <div class="lineup__stage">
 <header class="lineup__head">
-<h2 class="m-text-2">科研与成果</h2>
+<h2 class="m-text-2">科研落点</h2>
 <p class="m-text">围绕电厂设备的运行安全，研究如何用时序信号预测位移、用物理先验模拟热膨胀。</p>
 </header>
 <ul class="lineup__wall" data-8b-fixed="6" data-8b-items=":scope &gt; li">
@@ -375,7 +389,7 @@ main h2.m-text-2, #voices .voices__quote {
 </li>
 </ul>
 </div>
-<div class="research-record"><h3>论文与发明专利</h3><div class="profile-grid profile-grid--two"><article class="profile-card"><p class="profile-card__meta">已发表论文 · 第三作者</p><h4 lang="en"><a class="m-link" href="https://doi.org/10.1016/j.engappai.2026.114338" rel="noopener noreferrer" target="_blank">Trend-Aware Forecasting of Pipeline Displacement in Thermal Power Plants via Variational Mode Decomposition-Aware Temporal Transformer</a></h4><p>Engineering Applications of Artificial Intelligence，2026 年，第 172 卷，文章号 114338。</p></article><article class="profile-card"><p class="profile-card__meta">研究稿件 · 第一作者</p><h4>VAT-Operator</h4><p>研究锅炉管系热膨胀的无网格时空预测，结合傅里叶层与物理先验。</p></article><article class="profile-card"><p class="profile-card__meta">发明专利申请 · 第一发明人</p><h4>基于混合模式的锅炉管道位移预测方法与装置</h4><p>申请公布号 CN 120561487 A</p></article><article class="profile-card"><p class="profile-card__meta">发明专利申请 · 第二发明人</p><h4>一种电站管道位移在线测量装置批量部署方法</h4><p>申请公布号 CN 120355877 A</p></article></div></div>
+<div class="research-record"><h3 class="m-text-2">论文专利</h3><div class="profile-grid profile-grid--two"><article class="profile-card"><p class="profile-card__meta">已发表论文 · 第三作者</p><h4 lang="en"><a class="m-link" href="https://doi.org/10.1016/j.engappai.2026.114338" rel="noopener noreferrer" target="_blank">Trend-Aware Forecasting of Pipeline Displacement in Thermal Power Plants via Variational Mode Decomposition-Aware Temporal Transformer</a></h4><p>Engineering Applications of Artificial Intelligence，2026 年，第 172 卷，文章号 114338。</p></article><article class="profile-card"><p class="profile-card__meta">研究稿件 · 第一作者</p><h4>VAT-Operator</h4><p>研究锅炉管系热膨胀的无网格时空预测，结合傅里叶层与物理先验。</p></article><article class="profile-card"><p class="profile-card__meta">发明专利申请 · 第一发明人</p><h4>基于混合模式的锅炉管道位移预测方法与装置</h4><p>申请公布号 CN 120561487 A</p></article><article class="profile-card"><p class="profile-card__meta">发明专利申请 · 第二发明人</p><h4>一种电站管道位移在线测量装置批量部署方法</h4><p>申请公布号 CN 120355877 A</p></article></div></div>
 </section>
 <section data-8b-section="nights" id="nights">
 <div class="nights__head">
@@ -408,7 +422,7 @@ main h2.m-text-2, #voices .voices__quote {
 <span aria-hidden="true" class="m-grain"></span>
 </li>
 </ol>
-</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">三段实习涉及工业设备通信、语音识别后端和超算仿真。</p></header><ol class="profile-timeline"><li><p class="profile-card__meta"><time datetime="2025-11">2025.11</time>–<time datetime="2026-03">2026.03</time></p><article><h3>中科曙光河南分公司</h3><p class="profile-card__meta">高性能计算</p><ul class="profile-list"><li>在曙光超算平台上完成工业仿真软件的并行化移植。</li><li>用 MPI 和 OpenMP 重构关键模块，提升仿真计算效率与吞吐量。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2025-09">2025.09</time>–<time datetime="2025-11">2025.11</time></p><article><h3>科大讯飞股份有限公司</h3><p class="profile-card__meta">语音 AI 后端</p><ul class="profile-list"><li>在分布式集群上优化语音识别引擎的后端性能，设计自动化压测和监控方案。</li><li>优化模块间通信，提升引擎在高负载下的并发处理能力。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2024-09">2024.09</time>–<time datetime="2025-01">2025.01</time></p><article><h3>郑州索答科技有限公司</h3><p class="profile-card__meta">工业控制</p><ul class="profile-list"><li>参与开发国产工业控制系统的通信模块，基于 Modbus/TCP 实现多设备并发采集。</li><li>构建数据交互模块，支持异构设备接入与产线数据传输。</li></ul></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</p></header><div class="profile-grid profile-grid--three"><article class="profile-card"><h3>机器学习与深度学习</h3><p>使用 PyTorch、TensorFlow 和 scikit-learn 训练和评估模型，熟悉回归、决策树、随机森林与支持向量机。</p></article><article class="profile-card"><h3>数据分析与可视化</h3><p>使用 NumPy、Pandas 和 Matplotlib 完成数据清洗、特征工程与结果可视化。</p></article><article class="profile-card"><h3>计算机视觉与生成式 AI</h3><p>使用 OpenCV 处理分类、检测和分割任务中的数据增广，并部署 Stable Diffusion 推理。</p></article><article class="profile-card"><h3>智能体与提示词</h3><p>熟悉智能体框架，学习过技能开发与提示词编写。</p></article><article class="profile-card"><h3>软件开发与数据库</h3><p>主要使用 Python，熟悉 C/C++、Java 和前端开发。能用 MySQL 设计表结构、编写存储过程和优化查询。</p></article><article class="profile-card"><h3>测试、系统与部署</h3><p>黑盒与白盒测试、自动化压测、Linux 环境配置与脚本编写、腾讯云服务器部署。</p></article></div></section>
+</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">四段实践涵盖单细胞多模态建模、超算仿真、语音识别后端和工业设备通信。</p></header><ol class="profile-timeline"><li><p class="profile-card__meta"><time datetime="2026-08">2026.08</time>–<time datetime="2027-02">2027.02（预计）</time></p><article><h3>深圳河套学院（SLAI）</h3><p class="profile-card__meta">科研助理（RA）</p><ul class="profile-list"><li>参与单细胞多模态大模型研发，协助开发 ATAC 和 RNA 两个模型分支。</li><li>协助实现单细胞数据的多模态输入与输出。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2025-11">2025.11</time>–<time datetime="2026-03">2026.03</time></p><article><h3>中科曙光河南分公司</h3><p class="profile-card__meta">高性能计算</p><ul class="profile-list"><li>在曙光超算平台上完成工业仿真软件的并行化移植。</li><li>用 MPI 和 OpenMP 重构关键模块，提升仿真计算效率与吞吐量。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2025-09">2025.09</time>–<time datetime="2025-11">2025.11</time></p><article><h3>科大讯飞股份有限公司</h3><p class="profile-card__meta">语音 AI 后端</p><ul class="profile-list"><li>在分布式集群上优化语音识别引擎的后端性能，设计自动化压测和监控方案。</li><li>优化模块间通信，提升引擎在高负载下的并发处理能力。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2024-09">2024.09</time>–<time datetime="2025-01">2025.01</time></p><article><h3>郑州索答科技有限公司</h3><p class="profile-card__meta">工业控制</p><ul class="profile-list"><li>参与开发国产工业控制系统的通信模块，基于 Modbus/TCP 实现多设备并发采集。</li><li>构建数据交互模块，支持异构设备接入与产线数据传输。</li></ul></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</p></header><div class="profile-grid profile-grid--three"><article class="profile-card"><h3>机器学习与深度学习</h3><p>使用 PyTorch、TensorFlow 和 scikit-learn 训练和评估模型，熟悉回归、决策树、随机森林与支持向量机。</p></article><article class="profile-card"><h3>数据分析与可视化</h3><p>使用 NumPy、Pandas 和 Matplotlib 完成数据清洗、特征工程与结果可视化。</p></article><article class="profile-card"><h3>计算机视觉与生成式 AI</h3><p>使用 OpenCV 处理分类、检测和分割任务中的数据增广，并部署 Stable Diffusion 推理。</p></article><article class="profile-card"><h3>智能体与提示词</h3><p>熟悉智能体框架，学习过技能开发与提示词编写。</p></article><article class="profile-card"><h3>软件开发与数据库</h3><p>主要使用 Python，熟悉 C/C++、Java 和前端开发。能用 MySQL 设计表结构、编写存储过程和优化查询。</p></article><article class="profile-card"><h3>测试、系统与部署</h3><p>黑盒与白盒测试、自动化压测、Linux 环境配置与脚本编写、腾讯云服务器部署。</p></article></div></section>
 <section data-8b-section="archive" id="archive">
 <div class="archive__stage">
 <header class="archive__head">
@@ -424,7 +438,7 @@ main h2.m-text-2, #voices .voices__quote {
 <li class="archive__item"><figure class="archive__photo"><img alt="数据处理概念插画" class="archive__heat" height="800" loading="lazy" src="assets/data.svg" width="1200"/><span aria-hidden="true" class="archive__light"><img alt="" height="800" loading="lazy" src="assets/data.svg" width="1200"/></span></figure><p class="m-text-4">04 · 5000 万余条数据</p></li>
 <li class="archive__item"><figure class="archive__photo"><img alt="扩散模型概念插画" class="archive__heat" height="800" loading="lazy" src="assets/diffusion.svg" width="1200"/><span aria-hidden="true" class="archive__light"><img alt="" height="800" loading="lazy" src="assets/diffusion.svg" width="1200"/></span></figure><p class="m-text-4">05 · 高效图像生成</p></li>
 <li class="archive__item"><figure class="archive__photo"><img alt="多模态视觉概念插画" class="archive__heat" height="800" loading="lazy" src="assets/vision.svg" width="1200"/><span aria-hidden="true" class="archive__light"><img alt="" height="800" loading="lazy" src="assets/vision.svg" width="1200"/></span></figure><p class="m-text-4">06 · 趋势感知多模态</p></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="学术荣誉概念插画" class="archive__heat" height="800" loading="lazy" src="assets/honors.svg" width="1200"/><span aria-hidden="true" class="archive__light"><img alt="" height="800" loading="lazy" src="assets/honors.svg" width="1200"/></span></figure><p class="m-text-4">07 · 荣誉与竞赛</p></li>
+<li class="archive__item"><figure class="archive__photo"><img alt="学术荣誉概念插画" class="archive__heat" height="800" loading="lazy" src="assets/honors.svg" width="1200"/><span aria-hidden="true" class="archive__light"><img alt="" height="800" loading="lazy" src="assets/honors.svg" width="1200"/></span></figure><p class="m-text-4">07 · 荣誉竞赛</p></li>
 </ul>
 </div>
 </div>
@@ -468,7 +482,7 @@ main h2.m-text-2, #voices .voices__quote {
 <path class="bowl__line" d="M0 0 A500 500 0 0 0 1000 0"></path>
 </svg>
 <div class="tickets__head">
-<h2 class="m-text-2">荣誉与竞赛</h2>
+<h2 class="m-text-2">荣誉竞赛</h2>
 <p class="m-text-5">涵盖学业表现、技术创新、算法、软件测试、建模与数字设计。</p>
 </div>
 <ul class="tickets__list" data-8b-items=":scope &gt; li">
@@ -517,18 +531,13 @@ main h2.m-text-2, #voices .voices__quote {
 <h2 class="m-text-6 visit__name" data-8b-motion="rise">保持联系</h2>
 <p class="m-text-5 visit__address">欢迎交流科研、工程项目与合作机会。</p>
 </div>
-<dl class="visit__routes">
-<div><dt class="m-text-4">教育</dt><dd class="m-text">河南工业大学 · 软件工程</dd></div>
-<div><dt class="m-text-4">推免</dt><dd class="m-text">华中科技大学 · 控制工程</dd></div>
-<div><dt class="m-text-4">研究</dt><dd class="m-text">工业智能预测、物理时空建模与生成式 AI</dd></div>
-<div><dt class="m-text-4">工程</dt><dd class="m-text">工业通信、语音 AI 后端与高性能计算</dd></div>
-</dl>
-<div class="visit__contact">
-<p class="m-text-4">代码与项目</p>
 
+<div class="visit__contact">
+<p class="m-text-4">联系渠道</p>
+<a class="m-link" href="https://github.com/BoomShuai/BoomShuai.github.io/issues/new" rel="noopener noreferrer" target="_blank">站点留言 ↗</a>
 <a class="m-link" href="https://github.com/BoomShuai?tab=repositories" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
 </div>
-
+<form action="https://github.com/BoomShuai/BoomShuai.github.io/issues/new" class="visit__form" id="contact-form" method="get" rel="noopener noreferrer" target="_blank"><p class="m-text">留言将在 GitHub 公开发布，可先预览再提交。</p><input name="title" type="hidden" value="个人网站留言"/><label class="m-field"><span class="m-field__label">留言内容</span><textarea class="m-field__input" maxlength="800" name="body" required="" rows="2"></textarea></label><button class="m-btn-2" type="submit"><span class="m-btn__label">前往 GitHub</span></button></form>
 </div>
 </div>
 </section>

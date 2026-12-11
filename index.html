@@ -116,37 +116,36 @@ main h2.m-text-2, #voices .voices__quote {
 #hero .hero__intro > p { font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55; }
 #hero .hero__actions { margin-top: .35rem; }
 #mirage .mirage__terms {
-  --term-size: clamp(1rem, 2.1vw, 1.8rem);
-  --term-x-step: clamp(.8rem, 3vw, 2.9rem);
-  --term-y-step: .75rem;
+  --term-size: clamp(1.0625rem, 2.05vw, 1.95rem);
+  position: relative;
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(100%, 72rem);
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  place-items: center;
-  gap: clamp(1rem, 2.3vw, 2rem) clamp(.6rem, 2vw, 1.5rem);
-  padding: .6rem var(--term-x-step);
+  width: min(100%, 70rem);
+  min-height: clamp(13rem, 22vw, 19rem);
   list-style: none;
 }
 #mirage .mirage__terms li {
-  min-width: 0;
+  position: absolute;
+  left: var(--term-x);
+  top: var(--term-y);
+  width: max-content;
+  max-width: 40%;
+  translate: -50% -50%;
   font-size: calc(var(--term-size) * var(--term-scale));
   font-weight: 600;
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
-  translate: calc(var(--term-x-step) * var(--term-x)) calc(var(--term-y-step) * var(--term-y));
 }
-#mirage .mirage__terms li:nth-child(1) { --term-scale: 1.15; --term-x: -.72; --term-y: -.55; }
-#mirage .mirage__terms li:nth-child(2) { --term-scale: .91; --term-x: .19; --term-y: .72; }
-#mirage .mirage__terms li:nth-child(3) { --term-scale: 1.04; --term-x: .63; --term-y: -.32; }
-#mirage .mirage__terms li:nth-child(4) { --term-scale: .96; --term-x: .52; --term-y: .6; }
-#mirage .mirage__terms li:nth-child(5) { --term-scale: 1.13; --term-x: -.58; --term-y: -.45; }
-#mirage .mirage__terms li:nth-child(6) { --term-scale: 1.01; --term-x: -.12; --term-y: .68; }
-#mirage .mirage__terms li:nth-child(7) { --term-scale: 1.07; --term-x: -.36; --term-y: .05; }
-#mirage .mirage__terms li:nth-child(8) { --term-scale: .94; --term-x: .7; --term-y: .52; }
-#mirage .mirage__terms li:nth-child(9) { --term-scale: 1.11; --term-x: -.45; --term-y: -.27; }
+#mirage .mirage__terms li:nth-child(1) { --term-scale: 1.32; --term-x: 16%; --term-y: 22%; --term-mobile-x: 24%; --term-mobile-y: 14%; }
+#mirage .mirage__terms li:nth-child(2) { --term-scale: .86; --term-x: 41%; --term-y: 8%; --term-mobile-x: 75%; --term-mobile-y: 8%; }
+#mirage .mirage__terms li:nth-child(3) { --term-scale: 1.08; --term-x: 72%; --term-y: 17%; --term-mobile-x: 63%; --term-mobile-y: 25%; }
+#mirage .mirage__terms li:nth-child(4) { --term-scale: 1.02; --term-x: 26%; --term-y: 48%; --term-mobile-x: 25%; --term-mobile-y: 34%; }
+#mirage .mirage__terms li:nth-child(5) { --term-scale: 1.21; --term-x: 56%; --term-y: 36%; --term-mobile-x: 74%; --term-mobile-y: 48%; }
+#mirage .mirage__terms li:nth-child(6) { --term-scale: .94; --term-x: 83%; --term-y: 56%; --term-mobile-x: 25%; --term-mobile-y: 57%; }
+#mirage .mirage__terms li:nth-child(7) { --term-scale: .93; --term-x: 13%; --term-y: 78%; --term-mobile-x: 72%; --term-mobile-y: 69%; }
+#mirage .mirage__terms li:nth-child(8) { --term-scale: 1.17; --term-x: 43%; --term-y: 69%; --term-mobile-x: 29%; --term-mobile-y: 79%; }
+#mirage .mirage__terms li:nth-child(9) { --term-scale: 1.24; --term-x: 69%; --term-y: 89%; --term-mobile-x: 62%; --term-mobile-y: 92%; }
 @media (prefers-reduced-motion: no-preference) {
   #mirage .mirage__terms[data-reveal="pending"] li { opacity: 0; }
   #mirage .mirage__terms[data-reveal="playing"] li {
@@ -267,11 +266,14 @@ main h2.m-text-2, #voices .voices__quote {
 }
 @media (max-width: 699px) {
   #mirage .mirage__terms {
-    --term-x-step: .4rem;
-    --term-y-step: .5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --term-size: clamp(1rem, 3.9vw, 1.26rem);
+    min-height: 18rem;
   }
-  #mirage .mirage__terms li:last-child { grid-column: 1 / -1; }
+  #mirage .mirage__terms li {
+    left: var(--term-mobile-x);
+    top: var(--term-mobile-y);
+    max-width: 48%;
+  }
   #hero .m-word__in, #footer .m-word__in, #mirage .m-word-2__in {
     font-size: min(100cqi / (var(--len) * .28), (100svh - 15rem) / 2.2);
   }

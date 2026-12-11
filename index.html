@@ -115,6 +115,35 @@ main h2.m-text-2, #voices .voices__quote {
 #hero .hero__intro { gap: .75rem; }
 #hero .hero__intro > p { font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55; }
 #hero .hero__actions { margin-top: .35rem; }
+#mirage .mirage__terms {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  place-items: center;
+  gap: .75rem clamp(.5rem, 3vw, 2rem);
+  list-style: none;
+}
+#mirage .mirage__terms li {
+  max-width: 100%;
+  padding: .55em .9em;
+  border: 1px solid color-mix(in srgb, var(--color-4) 36%, transparent);
+  background: color-mix(in srgb, var(--color-3) 16%, var(--color-2));
+  font-size: clamp(.9rem, 1.65vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mirage .mirage__terms[data-reveal="pending"] li { opacity: 0; }
+  #mirage .mirage__terms[data-reveal="playing"] li {
+    animation: mirage-term-reveal .7s cubic-bezier(.22, 1, .36, 1) calc(var(--term-index) * 65ms) both;
+  }
+  @keyframes mirage-term-reveal {
+    from { opacity: 0; filter: blur(9px); transform: translateY(.6em) scale(.76); }
+    to { opacity: 1; filter: blur(0); transform: none; }
+  }
+}
 #nights .night__name, #tickets .pass__temp, #visit .visit__name {
   font-family: var(--portfolio-sans);
   font-weight: 700;
@@ -224,6 +253,8 @@ main h2.m-text-2, #voices .voices__quote {
   .profile-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) {
+  #mirage .mirage__terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #mirage .mirage__terms li:last-child { grid-column: 1 / -1; }
   #hero .m-word__in, #footer .m-word__in, #mirage .m-word-2__in {
     font-size: min(100cqi / (var(--len) * .28), (100svh - 15rem) / 2.2);
   }
@@ -282,8 +313,8 @@ main h2.m-text-2, #voices .voices__quote {
 <section data-8b-section="mirage" id="mirage">
 <div aria-hidden="true" class="mirage__echo"><span class="m-word-2 mirage__word" style="--len:9"><span class="m-word-2__in"><span class="m-word-2__l"><span class="m-word-2__g">S</span></span><span class="m-word-2__l"><span class="m-word-2__g">H</span></span><span class="m-word-2__l"><span class="m-word-2__g">U</span></span><span class="m-word-2__l"><span class="m-word-2__g">A</span></span><span class="m-word-2__l"><span class="m-word-2__g">I</span></span><span class="m-word-2__l"><span class="m-word-2__g">M</span></span><span class="m-word-2__l"><span class="m-word-2__g">I</span></span><span class="m-word-2__l"><span class="m-word-2__g">N</span></span><span class="m-word-2__l"><span class="m-word-2__g">G</span></span></span></span></div>
 <div class="mirage__body">
-<h2 class="m-text-2 mirage__statement">从模型训练到工程部署</h2>
-<p class="m-text-5 mirage__lead">我从软件工程出发，把数据分析、机器学习和系统开发用在具体问题上。科研中做过电厂管道位移预测，项目中优化过图像生成和数据查询，实习中接触了工业通信、语音识别后端与超算仿真。</p>
+<h2 class="m-text-2 mirage__statement">何以为我</h2>
+<ul aria-label="个人关键词" class="mirage__terms" role="list"><li style="--term-index: 0">中共党员</li><li style="--term-index: 1">班长</li><li style="--term-index: 2">年级长</li><li style="--term-index: 3">蓝岛文学社副社长</li><li style="--term-index: 4">100px编外摄影师</li><li style="--term-index: 5">国奖宣讲团成员</li><li style="--term-index: 6">三下乡队长</li><li style="--term-index: 7">创新创业标兵</li><li style="--term-index: 8">省三好学生</li></ul>
 <ul class="mirage__facts" data-8b-items=":scope &gt; li">
 <li><span class="m-text-6">1/268</span><span class="m-text-4">本科专业排名</span></li>
 <li><span class="m-text-6">2</span><span class="m-text-4">公开发明专利申请</span></li>
@@ -542,6 +573,21 @@ main h2.m-text-2, #voices .voices__quote {
       }
     });
   }, { once: true });
+})();
+</script><script>
+(() => {
+  if (!("IntersectionObserver" in window) ||
+      !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+
+  const terms = document.querySelector("#mirage .mirage__terms");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    terms.dataset.reveal = "playing";
+    observer.disconnect();
+  }, { threshold: 0.18 });
+
+  terms.dataset.reveal = "pending";
+  observer.observe(terms);
 })();
 </script><script>
 (() => {

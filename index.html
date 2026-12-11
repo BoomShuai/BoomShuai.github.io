@@ -77,21 +77,33 @@ main h2.m-text-2, #voices .voices__quote {
 }
 #lineup .lineup__head h2, #archive .archive__head h2 { font-size: clamp(2rem, 5vw, 4.25rem); }
 #lineup .lineup__name .m-text-3 { font-size: clamp(.95rem, 1.55vw, 1.55rem); overflow-wrap: anywhere; }
+#hero .hero__date {
+  display: grid;
+  gap: .55rem;
+  width: min(calc(100% - 2 * var(--space-1)), clamp(218px, 20vw, 286px));
+}
 #hero .hero__date-in {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto max-content;
   align-items: center;
-  gap: clamp(.65rem, 1.2vw, 1rem);
-  width: clamp(218px, 20vw, 286px);
-  padding: .85rem 1rem;
+  justify-content: space-between;
+  gap: .55rem;
+  width: 100%;
+  padding: .65rem 1rem;
 }
-#hero .hero__identity { display: grid; gap: .35rem; }
+#hero .hero__date-in--personality { grid-template-columns: max-content auto; }
 #hero .hero__type {
   font-size: clamp(1.9rem, 3vw, 2.85rem);
   line-height: 1;
   white-space: nowrap;
 }
-#hero .hero__type-icon { width: clamp(64px, 6vw, 84px); height: auto; image-rendering: pixelated; }
+#hero .hero__type-icon {
+  width: clamp(48px, 4.2vw, 64px);
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
 #hero .hero__intro { gap: .75rem; }
 #hero .hero__intro > p { font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.55; }
 #hero .hero__actions { margin-top: .35rem; }
@@ -193,9 +205,8 @@ main h2.m-text-2, #voices .voices__quote {
   }
   #hero .hero__aura { grid-area: 1 / 1 / -1 / -1; }
   #hero .hero__intro { grid-area: intro; width: min(420px, calc(100% - 2 * var(--space-1))); margin-top: 0; }
-  #hero .hero__date { grid-area: date; margin-top: 0; }
-  #hero .hero__date-in { width: auto; grid-template-columns: auto max-content; justify-content: start; padding-block: .55rem; }
-  #hero .hero__type-icon { width: 56px; }
+  #hero .hero__date { grid-area: date; justify-self: start; margin-top: 0; }
+  #hero .hero__date-in { padding-block: .45rem; }
   #hero .hero__title, #hero .hero__cover, #hero .hero__ring { grid-area: portrait; }
   #hero .hero__cover { margin-top: 1rem; }
   #hero .hero__ring { margin-top: .4rem; }
@@ -248,9 +259,7 @@ main h2.m-text-2, #voices .voices__quote {
 </figure>
 </div>
 <svg aria-hidden="true" class="hero__ring" viewbox="0 0 720 150"><ellipse cx="360" cy="75" pathlength="1" rx="356" ry="71"></ellipse></svg>
-<div class="hero__date">
-<div class="hero__date-in"><img alt="" class="hero__type-icon" height="36" src="assets/niu-pixel-avatar.png" width="32"/><div class="hero__identity"><p class="m-text-3 hero__type">牛帅明</p><p class="m-text-3 hero__type">ENFJ</p></div></div>
-</div>
+<div class="hero__date"><div class="hero__date-in"><img alt="" class="hero__type-icon" height="36" src="assets/niu-pixel-avatar.png" width="32"/><p class="m-text-3 hero__type">牛帅明</p></div><div class="hero__date-in hero__date-in--personality"><p class="m-text-3 hero__type">ENFJ</p><img alt="" class="hero__type-icon" height="28" src="assets/enfj-swordsman.png" width="28"/></div></div>
 <div class="hero__intro m-surface">
 <p class="m-text-5">擅长搭建 Agent 工作流，将工具调用和数据处理串连，做过工业设备预测、AI 图像生成加速、语音识别后端调优和超算仿真并行化。</p>
 <div class="hero__actions">

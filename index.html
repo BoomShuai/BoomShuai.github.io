@@ -180,16 +180,14 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 #visit .visit__poster .m-photo-heat__img, #visit .visit__poster .m-photo-heat__visible { object-position: 54% 24%; }
 #visit .visit__contact { gap: clamp(.85rem, 1.9vw, 1.45rem); }
 #visit .visit__contact a {
-  font-size: clamp(1.6rem, 3vw, 2.55rem);
+  font-size: clamp(1.375rem, 3vw, 2.55rem);
   line-height: 1.2;
   overflow-wrap: anywhere;
   padding-bottom: .25em;
 }
-#visit .visit__form textarea {
-  min-height: 3rem;
-  padding-block: .65rem;
-  resize: vertical;
-}
+#visit .visit__form { grid-template-columns: minmax(0, 1fr) auto; }
+#visit .visit__form .m-field__input { min-width: 0; }
+#visit .visit__form .m-btn-2 { padding-inline: clamp(.8rem, 2vw, 1.35rem); }
 #contact-feedback:empty { display: none; }
 #contact-feedback { color: var(--color-11); margin-top: -.5rem; }
 .profile-section, .research-record { padding: clamp(4rem, 8vw, 8rem) var(--space-1); }
@@ -534,10 +532,14 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 
 <div class="visit__contact">
 <p class="m-text-4">联系渠道</p>
-<a class="m-link" href="https://github.com/BoomShuai/BoomShuai.github.io/issues/new" rel="noopener noreferrer" target="_blank">站点留言 ↗</a>
+<a class="m-link" href="mailto:13083822558@163.com">13083822558@163.com</a>
 <a class="m-link" href="https://github.com/BoomShuai?tab=repositories" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
 </div>
-<form action="https://github.com/BoomShuai/BoomShuai.github.io/issues/new" class="visit__form" id="contact-form" method="get" rel="noopener noreferrer" target="_blank"><p class="m-text">留言将在 GitHub 公开发布，可先预览再提交。</p><input name="title" type="hidden" value="个人网站留言"/><label class="m-field"><span class="m-field__label">留言内容</span><textarea class="m-field__input" maxlength="800" name="body" required="" rows="2"></textarea></label><button class="m-btn-2" type="submit"><span class="m-btn__label">前往 GitHub</span></button></form>
+<form action="mailto:13083822558@163.com" class="visit__form" enctype="text/plain" id="contact-form" method="post">
+<p class="m-text">填写你的邮箱，即可打开邮件草稿。</p>
+<label class="m-field"><span class="m-field__label">Email</span><input autocomplete="email" class="m-field__input" name="from_email" required="" type="email"/></label>
+<button class="m-btn-2" type="submit"><span class="m-btn__label">给我写信</span></button>
+</form><p aria-live="polite" class="m-text" id="contact-feedback" role="status"></p>
 </div>
 </div>
 </section>
@@ -570,7 +572,14 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <script data-8b-part="scene:tickets" data-8b-scene-sections="tickets">queueMotion(()=>{gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{const tickets=document.getElementById("tickets");if(adjacent("voices","tickets")){gsap.timeline({scrollTrigger:{id:"tickets:entry",trigger:tickets,start:"top bottom",end:"top 35%",scrub:true}}).fromTo(tickets.querySelector(".tickets__bowl"),{scale:.3},{scale:1,ease:"none",duration:1},0)}})});</script>
 <script data-8b-part="scene:visit" data-8b-scene-sections="visit">queueMotion(()=>{gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{const visit=document.getElementById("visit");const frame=visit.querySelector(".visit__poster .m-photo-heat");gsap.timeline({scrollTrigger:{id:"visit",trigger:visit,start:"top 75%",end:"bottom bottom",scrub:true}}).add(effects.scan(frame),0)})});</script>
 <script data-8b-part="scene:footer" data-8b-scene-sections="footer">queueMotion(()=>{gsap.matchMedia().add("(prefers-reduced-motion: no-preference)",()=>{const footer=document.getElementById("footer");const letters=footer.querySelectorAll(".footer__word .m-word__l");gsap.timeline({scrollTrigger:{id:"footer",trigger:footer,start:"top bottom",end:"bottom bottom",scrub:true}}).add(effects.melt(letters,.28,1),0)})});</script>
-<script>
+<script>document.getElementById("contact-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  const from = this.elements.from_email.value.trim();
+  const subject = encodeURIComponent("来自个人网站的联系 / Portfolio inquiry");
+  const body = encodeURIComponent("你好，牛帅明：\n\n我的邮箱是 " + from + "。\n\n");
+  document.getElementById("contact-feedback").textContent = "正在打开邮件客户端，请在其中完成发送。";
+  window.location.href = this.action + "?subject=" + subject + "&body=" + body;
+});</script><script>
 (() => {
   const nav = document.getElementById("nav");
   const hero = document.getElementById("hero");

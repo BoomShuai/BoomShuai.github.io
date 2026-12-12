@@ -100,9 +100,18 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   color: var(--color-11);
   overflow-wrap: anywhere;
 }
+.artwork-credit a { text-underline-offset: .18em; }
+#archive .archive__caption .artwork-credit, #nights .artwork-credit {
+  font-size: .75rem;
+  line-height: 1.35;
+}
+#nights .artwork-credit { margin-top: -.65rem; }
+#archive .archive__photo { background: #f5f6f8; }
+#archive .archive__photo img { display: block; object-fit: contain; }
+#archive .archive__photo .archive__light img { object-fit: contain; }
 #archive:not(.is-scanning) .archive__heat { filter: none; }
 #archive.is-scanning .archive__photo {
-  height: min(calc(var(--archive-f) * (100cqh - 6.75rem)), calc(86vw / (var(--archive-r))));
+  height: min(calc(var(--archive-f) * (100cqh - 8rem)), calc(86vw / (var(--archive-r))));
 }
 #lineup { padding-bottom: 0; }
 #lineup .lineup__name .m-text-3 { font-size: clamp(.95rem, 1.55vw, 1.55rem); overflow-wrap: anywhere; }
@@ -434,7 +443,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">工业 AI · 国家级课题</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:8">能源装备智能预测研究</h3>
 <p class="m-text">面向电厂运行安全，预测高压热力管道的位移趋势，为设备预警提供依据。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="能源装备智能预测研究概念插画" class="m-photo-heat__img" height="660" loading="lazy" src="assets/research/project-displacement.png" width="880"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="660" loading="lazy" src="assets/research/project-displacement.png" width="880"/></span></figure>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="锅炉管道旁安装的在线位移监测设备" class="m-photo-heat__img" height="468" loading="lazy" src="assets/research/field-installation.jpg" width="660"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="468" loading="lazy" src="assets/research/field-installation.jpg" width="660"/></span></figure><p class="artwork-credit">现场照片 · 智眸慧联项目答辩材料</p>
 <dl class="night__times"><div><dt class="m-text-4">数据</dt><dd>用 Pandas 清洗运行数据，结合 OpenCV 提取三维特征。</dd></div><div><dt class="m-text-4">建模</dt><dd>基于 PyTorch 开发 VMD–Transformer，用多头自注意力建模非线性位移。</dd></div><div><dt class="m-text-4">调优</dt><dd>评估和调整 VMD 的分解层数与惩罚因子。</dd></div><div><dt class="m-text-4">部署</dt><dd>通过 TensorRT 量化加速，在 NVIDIA Jetson 上实现实时预测。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
@@ -442,7 +451,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">生成式 AI · 推理优化</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:7">AIGC 图像生成与控制</h3>
 <p class="m-text">优化扩散模型的显存占用和采样，在保留图像细节的同时减少生成所需的迭代。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="AIGC 图像生成与控制概念插画" class="m-photo-heat__img" height="660" loading="lazy" src="assets/research/project-diffusion.png" width="880"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="660" loading="lazy" src="assets/research/project-diffusion.png" width="880"/></span></figure>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="Stable Diffusion 生成的山谷与河流场景" class="m-photo-heat__img" height="1024" loading="lazy" src="assets/research/stable-diffusion-output.jpg" width="1024"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="1024" loading="lazy" src="assets/research/stable-diffusion-output.jpg" width="1024"/></span></figure><p class="artwork-credit"><a href="https://commons.wikimedia.org/wiki/File:Late_Afternoon_Cloudy_Valley_(SD3.5).webp">公开生成样例 · VulcanSphere</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
 <dl class="night__times"><div><dt class="m-text-4">部署</dt><dd>搭建 Stable Diffusion 推理环境，集成 xFormers 与 CUDA。</dd></div><div><dt class="m-text-4">采样</dt><dd>调整 DPM++ 2M Karras 参数，配合提示词优化控制生成结果。</dd></div><div><dt class="m-text-4">成效</dt><dd>将单张高清图像的迭代从 50 步减少到 20–25 步。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
@@ -450,7 +459,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">数据工程 · 查询性能</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:11">NDF 数据采集系统</h3>
 <p class="m-text">把多平台公开数据整合到统一的采集、存储与分析流程中。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="NDF 数据采集系统概念插画" class="m-photo-heat__img" height="660" loading="lazy" src="assets/research/project-data.png" width="880"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="660" loading="lazy" src="assets/research/project-data.png" width="880"/></span></figure>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="MySQL Workbench 的 SQL 编辑器与查询结果" class="m-photo-heat__img" height="479" loading="lazy" src="assets/research/mysql-workbench.jpg" width="641"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="479" loading="lazy" src="assets/research/mysql-workbench.jpg" width="641"/></span></figure><p class="artwork-credit"><a href="https://commons.wikimedia.org/wiki/File:MySQL_Workbench_editor_screenshot.jpg">工具界面参考 · MySQL</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
 <dl class="night__times"><div><dt class="m-text-4">整合</dt><dd>将不同平台的字段映射为标准化 JSON 模型。</dd></div><div><dt class="m-text-4">存储</dt><dd>通过 MySQL 分表与复合索引优化查询，并开发可视化监控面板。</dd></div><div><dt class="m-text-4">成效</dt><dd>百万级数据查询的响应时间缩短 53%。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
@@ -460,18 +469,18 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <div class="archive__stage">
 <header class="archive__head">
 <h2 class="m-text-2">研究图集</h2>
-<p class="m-text">七张方法示意图，拆解我做过的研究。向下滚动逐张浏览。</p>
+<p class="m-text">从现场布设、实测信号到模型结果。向下滚动浏览论文原图、项目记录和标注来源的参考图。</p>
 </header>
 <div class="archive__window">
 <div aria-hidden="true" class="archive__scanner"><span class="m-text-4">伪彩</span><span class="m-text-4">原色</span></div>
 <ul class="archive__track" data-8b-items=":scope &gt; li">
-<li class="archive__item"><figure class="archive__photo"><img alt="示意图中，观测段的实线延伸为预测段的虚线" class="archive__heat" height="600" loading="lazy" src="assets/research/forecast.png" width="900"/><span aria-hidden="true" class="archive__light"><img alt="" height="600" loading="lazy" src="assets/research/forecast.png" width="900"/></span></figure><div class="archive__caption"><h3>管道位移趋势预测</h3><p>VAT-Former 将多尺度时频特征与时序 Transformer 结合，跟踪管道位移的多步变化趋势。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="原始曲线、清洗曲线和彼此交叠的滑动窗口" class="archive__heat" height="900" loading="lazy" src="assets/research/sensor-windows.png" width="720"/><span aria-hidden="true" class="archive__light"><img alt="" height="900" loading="lazy" src="assets/research/sensor-windows.png" width="720"/></span></figure><div class="archive__caption"><h3>工业传感数据预处理</h3><p>用自动化脚本清洗、降噪并切分超 5000 万条传感记录，生成训练用的滑动窗口。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="低频趋势和三组不同频率的示意曲线" class="archive__heat" height="600" loading="lazy" src="assets/research/vmd-modes.png" width="900"/><span aria-hidden="true" class="archive__light"><img alt="" height="600" loading="lazy" src="assets/research/vmd-modes.png" width="900"/></span></figure><div class="archive__caption"><h3>变分模态分解</h3><p>把非平稳位移信号拆成不同频率的分量，让模型分别学习长期趋势与局部波动。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="离散传感点叠加在连续变化的等值场上" class="archive__heat" height="780" loading="lazy" src="assets/research/thermal-field.png" width="780"/><span aria-hidden="true" class="archive__light"><img alt="" height="780" loading="lazy" src="assets/research/thermal-field.png" width="780"/></span></figure><div class="archive__caption"><h3>锅炉管系热膨胀</h3><p>VAT-Operator 结合傅里叶层与物理先验，用离散传感观测预测连续的时空位移场。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="视频帧与下方的传感曲线对齐在同一时间点" class="archive__heat" height="600" loading="lazy" src="assets/research/video-sensor-fusion.png" width="900"/><span aria-hidden="true" class="archive__light"><img alt="" height="600" loading="lazy" src="assets/research/video-sensor-fusion.png" width="900"/></span></figure><div class="archive__caption"><h3>工业多模态异常诊断</h3><p>将视频帧特征对齐到传感器的时序趋势，让视觉语言模型结合两类信息判断异常。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="三张示意图展示扩散采样从随机噪声过渡到可见结构" class="archive__heat" height="900" loading="lazy" src="assets/research/denoising.png" width="720"/><span aria-hidden="true" class="archive__light"><img alt="" height="900" loading="lazy" src="assets/research/denoising.png" width="720"/></span></figure><div class="archive__caption"><h3>扩散模型推理优化</h3><p>调整扩散采样策略以减少迭代步数，并用注意力优化降低推理显存开销。</p></div></li>
-<li class="archive__item"><figure class="archive__photo"><img alt="单细胞图标连接 ATAC 峰图与 RNA 表达矩阵两个分支" class="archive__heat" height="600" loading="lazy" src="assets/research/single-cell.png" width="960"/><span aria-hidden="true" class="archive__light"><img alt="" height="600" loading="lazy" src="assets/research/single-cell.png" width="960"/></span></figure><div class="archive__caption"><h3>单细胞 ATAC / RNA 建模</h3><p>在深圳河套学院担任科研助理，协助开发 ATAC 和 RNA 分支及多模态输入输出。</p></div></li>
+<li class="archive__item" style="--archive-r: 1032 / 760"><figure class="archive__photo"><img alt="论文图 14a 比较 Y 方向的实测值与不同模型的多步预测" class="archive__heat" height="760" loading="lazy" src="assets/research/paper-multistep.png" width="1032"/><span aria-hidden="true" class="archive__light"><img alt="" height="760" loading="lazy" src="assets/research/paper-multistep.png" width="1032"/></span></figure><div class="archive__caption"><h3>管道位移趋势预测</h3><p>将 VAT-Former 等模型在 Y 方向的多步预测与实测曲线对照。</p><p class="artwork-credit"><a href="https://doi.org/10.1016/j.engappai.2026.114338">Dai、Liu、Niu 等 · 论文图 14a</a></p></div></li>
+<li class="archive__item" style="--archive-r: 1068 / 834"><figure class="archive__photo"><img alt="同一监测点在分钟、小时与天等时间尺度的实测位移曲线" class="archive__heat" height="834" loading="lazy" src="assets/research/paper-displacement.png" width="1068"/><span aria-hidden="true" class="archive__light"><img alt="" height="834" loading="lazy" src="assets/research/paper-displacement.png" width="1068"/></span></figure><div class="archive__caption"><h3>工业传感数据预处理</h3><p>监测点的位移在不同时间尺度下呈现不同波动。训练前对采集数据清洗、降噪并切分时间窗口。</p><p class="artwork-credit"><a href="https://doi.org/10.1016/j.engappai.2026.114338">Dai、Liu、Niu 等 · 论文图 4</a></p></div></li>
+<li class="archive__item" style="--archive-r: 1040 / 1096"><figure class="archive__photo"><img alt="原始位移曲线，以及 VMD 与 F-SE 分解所得的时序分量" class="archive__heat" height="1096" loading="lazy" src="assets/research/paper-decomposition.png" width="1040"/><span aria-hidden="true" class="archive__light"><img alt="" height="1096" loading="lazy" src="assets/research/paper-decomposition.png" width="1040"/></span></figure><div class="archive__caption"><h3>信号分解与时频特征</h3><p>以同一段监测信号比较 VMD 和 F-SE 提取的分量，观察长期趋势与局部波动。</p><p class="artwork-credit"><a href="https://doi.org/10.1016/j.engappai.2026.114338">Dai、Liu、Niu 等 · 论文图 6</a></p></div></li>
+<li class="archive__item" style="--archive-r: 515 / 392"><figure class="archive__photo"><img alt="锅炉管道附近的棋盘格标靶和位移监测装置" class="archive__heat" height="392" loading="lazy" src="assets/research/boiler-monitor.jpg" width="515"/><span aria-hidden="true" class="archive__light"><img alt="" height="392" loading="lazy" src="assets/research/boiler-monitor.jpg" width="515"/></span></figure><div class="archive__caption"><h3>锅炉管系热膨胀</h3><p>现场装置采集管道运动，VAT-Operator 研究如何用离散观测预测连续时空位移。</p><p class="artwork-credit">现场照片 · 智眸慧联项目答辩材料</p></div></li>
+<li class="archive__item" style="--archive-r: 586 / 366"><figure class="archive__photo"><img alt="管道位移监测平台的曲线与告警标记" class="archive__heat" height="366" loading="lazy" src="assets/research/monitoring-interface.jpg" width="586"/><span aria-hidden="true" class="archive__light"><img alt="" height="366" loading="lazy" src="assets/research/monitoring-interface.jpg" width="586"/></span></figure><div class="archive__caption"><h3>工业多模态异常诊断</h3><p>我参与对齐现场视频与传感时序。配图展示相关场景中的管道位移监测与告警界面。</p><p class="artwork-credit">系统截图 · 智眸慧联项目答辩材料</p></div></li>
+<li class="archive__item" style="--archive-r: 1080 / 690"><figure class="archive__photo"><img alt="512 像素图像的显存峰值由 12.5 GB 降至 7.2 GB，平均单步耗时由 14 秒降至 9.6 秒" class="archive__heat" height="690" loading="lazy" src="assets/research/diffusion-benchmark.png" width="1080"/><span aria-hidden="true" class="archive__light"><img alt="" height="690" loading="lazy" src="assets/research/diffusion-benchmark.png" width="1080"/></span></figure><div class="archive__caption"><h3>扩散模型推理优化</h3><p>对比 Stable Diffusion 优化前后的峰值显存和单步耗时。</p><p class="artwork-credit">512 × 512 · 项目实测数据</p></div></li>
+<li class="archive__item" style="--archive-r: 1163 / 1250"><figure class="archive__photo"><img alt="开放论文中 RNA 与 ATAC 的细胞状态分布、拟时序和基因表达热图" class="archive__heat" height="1250" loading="lazy" src="assets/research/scpair-figure-4.png" width="1163"/><span aria-hidden="true" class="archive__light"><img alt="" height="1250" loading="lazy" src="assets/research/scpair-figure-4.png" width="1163"/></span></figure><div class="archive__caption"><h3>单细胞 ATAC / RNA 建模</h3><p>在深圳河套学院协助开发 ATAC 与 RNA 分支。配图展示公开研究中的跨模态对比。</p><p class="artwork-credit"><a href="https://doi.org/10.1038/s41467-024-53971-2">参考图 · Hu &amp; Quon，scPair 图 4（裁切）</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></div></li>
 </ul>
 </div>
 </div>

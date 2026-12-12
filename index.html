@@ -249,9 +249,27 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 .profile-timeline > li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-1) 32%, transparent); }
+.profile-timeline__dates { white-space: nowrap; }
 .profile-timeline h3 { margin-bottom: .35rem; }
 .profile-list { padding-left: 1.1rem; list-style: disc; }
 .profile-list li + li { margin-top: .25rem; }
+
+#nights .nights__head, #skills .profile-section__head {
+  grid-template-columns: minmax(0, 1fr) max-content;
+}
+#nights .nights__head .single-line-intro, #skills .profile-section__head .single-line-intro {
+  max-width: none;
+  white-space: nowrap;
+}
+.single-line-intro__short { display: none; }
+@media (max-width: 999px) {
+  #nights .nights__head, #skills .profile-section__head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 679px) {
+  .single-line-intro { font-size: clamp(.85rem, 3.7vw, 1.0625rem); }
+  .single-line-intro__full { display: none; }
+  .single-line-intro__short { display: inline; }
+}
 
 @media (min-width: 700px) {
   #hero .m-word__in, #footer .m-word__in, #mirage .m-word-2__in {
@@ -392,7 +410,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <section data-8b-section="nights" id="nights">
 <div class="nights__head">
 <h2 class="m-text-2">工程项目</h2>
-<p class="m-text-5">三个项目分别解决设备预测、生成效率和多源数据整合问题。</p>
+<p class="m-text-5 single-line-intro"><span class="single-line-intro__full">三个项目分别解决设备预测、生成效率和多源数据整合问题。</span><span class="single-line-intro__short">设备预测、生成提速与多源数据整合。</span></p>
 </div>
 <ol class="nights__list" data-8b-fixed="3" data-8b-items=":scope &gt; li">
 <li class="night">
@@ -420,7 +438,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <span aria-hidden="true" class="m-grain"></span>
 </li>
 </ol>
-</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">四段实践涵盖单细胞多模态建模、超算仿真、语音识别后端和工业设备通信。</p></header><ol class="profile-timeline"><li><p class="profile-card__meta"><time datetime="2026-08">2026.08</time>–<time datetime="2027-02">2027.02（预计）</time></p><article><h3>深圳河套学院（SLAI）</h3><p class="profile-card__meta">科研助理（RA）</p><ul class="profile-list"><li>参与单细胞多模态大模型研发，协助开发 ATAC 和 RNA 两个模型分支。</li><li>协助实现单细胞数据的多模态输入与输出。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2025-11">2025.11</time>–<time datetime="2026-03">2026.03</time></p><article><h3>中科曙光河南分公司</h3><p class="profile-card__meta">高性能计算</p><ul class="profile-list"><li>在曙光超算平台上完成工业仿真软件的并行化移植。</li><li>用 MPI 和 OpenMP 重构关键模块，提升仿真计算效率与吞吐量。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2025-09">2025.09</time>–<time datetime="2025-11">2025.11</time></p><article><h3>科大讯飞股份有限公司</h3><p class="profile-card__meta">语音 AI 后端</p><ul class="profile-list"><li>在分布式集群上优化语音识别引擎的后端性能，设计自动化压测和监控方案。</li><li>优化模块间通信，提升引擎在高负载下的并发处理能力。</li></ul></article></li><li><p class="profile-card__meta"><time datetime="2024-09">2024.09</time>–<time datetime="2025-01">2025.01</time></p><article><h3>郑州索答科技有限公司</h3><p class="profile-card__meta">工业控制</p><ul class="profile-list"><li>参与开发国产工业控制系统的通信模块，基于 Modbus/TCP 实现多设备并发采集。</li><li>构建数据交互模块，支持异构设备接入与产线数据传输。</li></ul></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</p></header><div class="profile-grid profile-grid--three"><article class="profile-card"><h3>机器学习与深度学习</h3><p>使用 PyTorch、TensorFlow 和 scikit-learn 训练和评估模型，熟悉回归、决策树、随机森林与支持向量机。</p></article><article class="profile-card"><h3>数据分析与可视化</h3><p>使用 NumPy、Pandas 和 Matplotlib 完成数据清洗、特征工程与结果可视化。</p></article><article class="profile-card"><h3>计算机视觉与生成式 AI</h3><p>使用 OpenCV 处理分类、检测和分割任务中的数据增广，并部署 Stable Diffusion 推理。</p></article><article class="profile-card"><h3>智能体与提示词</h3><p>熟悉智能体框架，学习过技能开发与提示词编写。</p></article><article class="profile-card"><h3>软件开发与数据库</h3><p>主要使用 Python，熟悉 C/C++、Java 和前端开发。能用 MySQL 设计表结构、编写存储过程和优化查询。</p></article><article class="profile-card"><h3>测试、系统与部署</h3><p>黑盒与白盒测试、自动化压测、Linux 环境配置与脚本编写、腾讯云服务器部署。</p></article></div></section>
+</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">四段实践涵盖单细胞多模态建模、超算仿真、语音识别后端和工业设备通信。</p></header><ol class="profile-timeline"><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2026-08">2026.08</time>–<time datetime="2027-02">2027.02</time></p><article><h3>深圳河套学院（SLAI）</h3><p class="profile-card__meta">科研助理（RA）</p><ul class="profile-list"><li>参与单细胞多模态大模型研发，协助开发 ATAC 和 RNA 两个模型分支。</li><li>协助实现单细胞数据的多模态输入与输出。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2025-11">2025.11</time>–<time datetime="2026-03">2026.03</time></p><article><h3>中科曙光河南分公司</h3><p class="profile-card__meta">高性能计算</p><ul class="profile-list"><li>在曙光超算平台上完成工业仿真软件的并行化移植。</li><li>用 MPI 和 OpenMP 重构关键模块，提升仿真计算效率与吞吐量。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2025-09">2025.09</time>–<time datetime="2025-11">2025.11</time></p><article><h3>科大讯飞股份有限公司</h3><p class="profile-card__meta">语音 AI 后端</p><ul class="profile-list"><li>在分布式集群上优化语音识别引擎的后端性能，设计自动化压测和监控方案。</li><li>优化模块间通信，提升引擎在高负载下的并发处理能力。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2024-09">2024.09</time>–<time datetime="2025-01">2025.01</time></p><article><h3>郑州索答科技有限公司</h3><p class="profile-card__meta">工业控制</p><ul class="profile-list"><li>参与开发国产工业控制系统的通信模块，基于 Modbus/TCP 实现多设备并发采集。</li><li>构建数据交互模块，支持异构设备接入与产线数据传输。</li></ul></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text single-line-intro"><span class="single-line-intro__full">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</span><span class="single-line-intro__short">数据处理、建模可视化、Web 开发、测试部署</span></p></header><div class="profile-grid profile-grid--three"><article class="profile-card"><h3>机器学习与深度学习</h3><p>使用 PyTorch、TensorFlow 和 scikit-learn 训练和评估模型，熟悉回归、决策树、随机森林与支持向量机。</p></article><article class="profile-card"><h3>数据分析与可视化</h3><p>使用 NumPy、Pandas 和 Matplotlib 完成数据清洗、特征工程与结果可视化。</p></article><article class="profile-card"><h3>计算机视觉与生成式 AI</h3><p>使用 OpenCV 处理分类、检测和分割任务中的数据增广，并部署 Stable Diffusion 推理。</p></article><article class="profile-card"><h3>智能体与提示词</h3><p>熟悉智能体框架，学习过技能开发与提示词编写。</p></article><article class="profile-card"><h3>软件开发与数据库</h3><p>主要使用 Python，熟悉 C/C++、Java 和前端开发。能用 MySQL 设计表结构、编写存储过程和优化查询。</p></article><article class="profile-card"><h3>测试、系统与部署</h3><p>黑盒与白盒测试、自动化压测、Linux 环境配置与脚本编写、腾讯云服务器部署。</p></article></div></section>
 <section data-8b-section="archive" id="archive">
 <div class="archive__stage">
 <header class="archive__head">

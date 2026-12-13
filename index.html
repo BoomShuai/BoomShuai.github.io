@@ -227,24 +227,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .profile-section__head h2 { font-size: clamp(2.15rem, 5.2vw, 4.65rem); line-height: 1.12; font-weight: 650; }
-.profile-section__head p, .profile-card p { max-width: 52ch; color: var(--color-10); }
-.profile-grid { display: grid; gap: 1px; border: 1px solid var(--color-2); background: var(--color-2); }
-.profile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.profile-card { background: var(--light-surface); padding: clamp(1rem, 2.2vw, 2rem); }
-.profile-card h3, .profile-timeline h3 {
-  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
-  line-height: 1.35;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-.profile-card h3 { margin-bottom: .55rem; }
-.profile-card p, .profile-list { line-height: 1.65; }
-.profile-card .profile-card__meta, .profile-card__meta {
-  margin-bottom: .5rem;
-  font-size: .875rem;
-  font-weight: 650;
-  color: var(--color-10);
-}
+.profile-section__head p { max-width: 52ch; color: var(--color-10); }
 .research-record {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
@@ -437,19 +420,151 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   .education-path .m-text { font-size: 1rem; }
 }
 #experience { color: var(--color-1); background: var(--color-2); }
-#experience .m-text, #experience .profile-card__meta, #experience .profile-list { color: var(--color-11); }
-.profile-timeline > li {
-  display: grid;
-  grid-template-columns: minmax(9rem, .38fr) minmax(0, 1fr);
-  border-top: 1px solid color-mix(in srgb, var(--color-1) 32%, transparent);
-  gap: .4rem 2rem;
-  padding-block: clamp(1.25rem, 3vw, 2rem);
+#experience .m-text, .career__description { color: #ccc8d2; }
+#experience .profile-section__head p { max-width: 29em; text-wrap: balance; }
+.career {
+  --rail: clamp(3.75rem, 8vw, 8rem);
+  --offset: clamp(1.5rem, 3vw, 3rem);
+  max-width: 82rem;
+  margin: clamp(3rem, 5.8vw, 6rem) auto 0;
 }
-.profile-timeline > li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--color-1) 32%, transparent); }
-.profile-timeline__dates { white-space: nowrap; }
-.profile-timeline h3 { margin-bottom: .35rem; }
-.profile-list { padding-left: 1.1rem; list-style: disc; }
-.profile-list li + li { margin-top: .25rem; }
+.career li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(var(--rail) + var(--offset) * 2);
+  padding-bottom: clamp(2.25rem, 3vw, 3.5rem);
+  --from: #ffdb28;
+  --to: #ff8138;
+}
+.career li:nth-child(2) { --from: #ff8138; --to: #ff51ab; }
+.career li:nth-child(3) { --from: #ff51ab; --to: #8e8bff; }
+.career li:last-child { padding-bottom: 0; --from: #8e8bff; }
+.career li::before, .career li::after { content: ""; position: absolute; }
+.career li:not(:last-child)::before {
+  left: calc(50% - var(--rail) / 2);
+  top: .75rem;
+  width: var(--rail);
+  height: 100%;
+  background: linear-gradient(var(--from), var(--to));
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200' preserveAspectRatio='none'%3E%3Cpath d='M99 0 C99 105 1 95 1 200' stroke='black' fill='none' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+.career li:nth-child(even)::before { transform: scaleX(-1); }
+.career li::after {
+  width: .82rem;
+  height: .82rem;
+  border-radius: 50%;
+  background: var(--from);
+  top: .75rem;
+  left: calc(50% + var(--rail) / 2);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--from) 45%, transparent);
+}
+.career li:nth-child(even)::after { left: calc(50% - var(--rail) / 2); }
+.career__dates {
+  font-size: clamp(1.65rem, 3.15vw, 3.35rem);
+  font-weight: 340;
+  font-stretch: 75%;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+  align-self: start;
+  transform: translateY(calc(.75rem - 50%));
+}
+.career article { max-width: 32rem; }
+.career li:nth-child(even) article { grid-column: 1; grid-row: 1; justify-self: end; text-align: right; }
+.career li:nth-child(even) .career__dates { grid-column: 2; text-align: left; }
+.career__focus { color: var(--from); font-weight: 600; line-height: 1.5rem; letter-spacing: .05em; }
+.career h3 { font-size: clamp(1.55rem, 2.35vw, 2.35rem); line-height: 1.3; margin: .4rem 0 .65rem; }
+.career__description { line-height: 1.75; text-wrap: pretty; }
+@media (max-width: 799px) {
+  #experience .profile-section__head { grid-template-columns: 1fr; }
+  .career { margin: 2.5rem 0 0 .5rem; }
+  .career li { display: block; padding-left: 1.65rem; }
+  .career li:nth-child(n)::before { left: -1px; width: 2px; mask: none; }
+  .career li:nth-child(n)::after { left: 0; }
+  .career li:nth-child(n) article { text-align: left; max-width: none; }
+  .career__dates { text-align: left; transform: none; margin-bottom: .8rem; }
+  .career__focus { font-size: .9rem; }
+  .career h3 { margin-top: .18rem; font-size: clamp(1.3rem, 6.4vw, 1.55rem); }
+}
+
+.skill-directory { margin: clamp(2.25rem, 5vw, 5.5rem) auto 0; max-width: 85rem; }
+.skill-directory h3 {
+  font-size: clamp(1.2rem, 2.18vw, 2.25rem);
+  font-weight: 640;
+  line-height: 1.3;
+}
+.skill-directory button {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: .48em 0;
+  min-height: 48px;
+  color: #756f7e;
+  cursor: pointer;
+  text-align: left;
+}
+.skill-directory button:hover, .skill-directory button[aria-expanded="true"] { color: var(--color-2); }
+.skill-directory button[aria-expanded="true"] { cursor: default; }
+.skill-directory button::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-6), var(--color-7), var(--color-9));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.skill-directory button[aria-expanded="true"]::after { transform: none; }
+.skill-detail { padding: 1rem 0 2rem; }
+.skill-detail ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .13em .42em;
+  font-size: clamp(1.9rem, 4.2vw, 4.75rem);
+  font-weight: 640;
+  letter-spacing: -.04em;
+  line-height: 1.13;
+}
+.skill-detail li { white-space: nowrap; }
+.skill-detail li:not(:last-child)::after {
+  content: "/";
+  margin-left: .4em;
+  font-weight: 300;
+  color: #bcb6c6;
+}
+.skill-detail p { max-width: 34em; font-size: clamp(1rem, 1.3vw, 1.25rem); color: var(--color-10); line-height: 1.75; margin-top: 1.3rem; }
+@media (min-width: 800px) {
+  .skill-directory.is-ready {
+    display: grid;
+    grid-template-columns: 40% minmax(0, 1fr);
+    column-gap: 5vw;
+    align-content: center;
+  }
+  .skill-directory.is-ready h3 { grid-column: 1; align-self: center; }
+  .skill-directory.is-ready .skill-detail { grid-column: 2; grid-row: 1 / span 6; align-self: center; padding: 0; }
+}
+@media (max-width: 799px) {
+  .skill-directory h3 { font-size: clamp(1.12rem, 5vw, 1.5rem); }
+  .skill-directory button::after { content: "+"; flex: none; background: none; transform: none; height: auto; margin-left: auto; }
+  .skill-directory button[aria-expanded="true"] { cursor: pointer; }
+  .skill-directory button[aria-expanded="true"]::after { content: "−"; }
+  .skill-detail ul { font-size: clamp(1.6rem, 6.5vw, 2.5rem); }
+  .skill-detail p { margin-top: .8rem; }
+  .skill-detail { padding: .75rem 0 1.8rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skill-directory button::after { transition: transform .35s ease; }
+  .skill-directory.is-ready .skill-detail { animation: skill-enter .35s ease-out; }
+  @keyframes skill-enter {
+    from { opacity: 0; transform: translateY(.5rem); }
+    to { opacity: 1; transform: none; }
+  }
+}
 
 #nights .nights__head, #skills .profile-section__head {
   grid-template-columns: minmax(0, 1fr) max-content;
@@ -489,7 +604,6 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   #hero .hero__title, #hero .hero__cover, #hero .hero__ring { grid-area: portrait; }
   #hero .hero__cover { margin-top: 1rem; }
   #hero .hero__ring { margin-top: .4rem; }
-  .profile-grid--three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 699px) {
   #mirage .mirage__terms {
@@ -508,8 +622,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   #lineup .lineup__name .m-text-4 { font-size: .65rem; }
   #voices .voices__halo { height: clamp(300px, 85vw, 420px); }
   #voices .voices__portrait { width: min(62vw, 320px); }
-  .profile-section__head, .profile-grid--three,
-  .profile-timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .profile-section__head { grid-template-columns: minmax(0, 1fr); }
 }
 </style></head>
 <body class="m-text">
@@ -635,7 +748,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <span aria-hidden="true" class="m-grain"></span>
 </li>
 </ol>
-</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">四段实践涵盖单细胞多模态建模、超算仿真、语音识别后端和工业设备通信。</p></header><ol class="profile-timeline"><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2026-08">2026.08</time>–<time datetime="2027-02">2027.02</time></p><article><h3>深圳河套学院（SLAI）</h3><p class="profile-card__meta">科研助理（RA）</p><ul class="profile-list"><li>参与单细胞多模态大模型研发，协助开发 ATAC 和 RNA 两个模型分支。</li><li>协助实现单细胞数据的多模态输入与输出。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2025-11">2025.11</time>–<time datetime="2026-03">2026.03</time></p><article><h3>中科曙光河南分公司</h3><p class="profile-card__meta">高性能计算</p><ul class="profile-list"><li>在曙光超算平台上完成工业仿真软件的并行化移植。</li><li>用 MPI 和 OpenMP 重构关键模块，提升仿真计算效率与吞吐量。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2025-09">2025.09</time>–<time datetime="2025-11">2025.11</time></p><article><h3>科大讯飞股份有限公司</h3><p class="profile-card__meta">语音 AI 后端</p><ul class="profile-list"><li>在分布式集群上优化语音识别引擎的后端性能，设计自动化压测和监控方案。</li><li>优化模块间通信，提升引擎在高负载下的并发处理能力。</li></ul></article></li><li><p class="profile-card__meta profile-timeline__dates"><time datetime="2024-09">2024.09</time>–<time datetime="2025-01">2025.01</time></p><article><h3>郑州索答科技有限公司</h3><p class="profile-card__meta">工业控制</p><ul class="profile-list"><li>参与开发国产工业控制系统的通信模块，基于 Modbus/TCP 实现多设备并发采集。</li><li>构建数据交互模块，支持异构设备接入与产线数据传输。</li></ul></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text single-line-intro"><span class="single-line-intro__full">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</span><span class="single-line-intro__short">数据处理、建模可视化、Web 开发、测试部署</span></p></header><div class="profile-grid profile-grid--three"><article class="profile-card"><h3>机器学习与深度学习</h3><p>使用 PyTorch、TensorFlow 和 scikit-learn 训练和评估模型，熟悉回归、决策树、随机森林与支持向量机。</p></article><article class="profile-card"><h3>数据分析与可视化</h3><p>使用 NumPy、Pandas 和 Matplotlib 完成数据清洗、特征工程与结果可视化。</p></article><article class="profile-card"><h3>计算机视觉与生成式 AI</h3><p>使用 OpenCV 处理分类、检测和分割任务中的数据增广，并部署 Stable Diffusion 推理。</p></article><article class="profile-card"><h3>智能体与提示词</h3><p>熟悉智能体框架，学习过技能开发与提示词编写。</p></article><article class="profile-card"><h3>软件开发与数据库</h3><p>主要使用 Python，熟悉 C/C++、Java 和前端开发。能用 MySQL 设计表结构、编写存储过程和优化查询。</p></article><article class="profile-card"><h3>测试、系统与部署</h3><p>黑盒与白盒测试、自动化压测、Linux 环境配置与脚本编写、腾讯云服务器部署。</p></article></div></section>
+</section><section aria-labelledby="experience-title" class="profile-section" id="experience"><header class="profile-section__head"><h2 id="experience-title">实习经历</h2><p class="m-text">四段实习涵盖单细胞多模态建模、超算仿真、语音识别后端和工业设备通信。</p></header><ol class="career"><li><p class="career__dates"><time datetime="2026-08">2026.08</time> – <time datetime="2027-02">2027.02</time></p><article><p class="career__focus">科研助理（RA）</p><h3>深圳河套学院（SLAI）</h3><p class="career__description">参与单细胞多模态大模型研发，协助开发 ATAC 和 RNA 两个模型分支，实现单细胞数据的多模态输入与输出。</p></article></li><li><p class="career__dates"><time datetime="2025-11">2025.11</time> – <time datetime="2026-03">2026.03</time></p><article><p class="career__focus">高性能计算</p><h3>中科曙光河南分公司</h3><p class="career__description">将工业仿真软件移植到曙光超算平台，用 MPI 和 OpenMP 并行化关键模块，提升计算效率与吞吐量。</p></article></li><li><p class="career__dates"><time datetime="2025-09">2025.09</time> – <time datetime="2025-11">2025.11</time></p><article><p class="career__focus">语音 AI 后端</p><h3>科大讯飞股份有限公司</h3><p class="career__description">在分布式集群上为语音识别引擎设计自动化压测和监控方案，优化模块间通信，提升高负载下的并发处理能力。</p></article></li><li><p class="career__dates"><time datetime="2024-09">2024.09</time> – <time datetime="2025-01">2025.01</time></p><article><p class="career__focus">工业控制</p><h3>郑州索答科技有限公司</h3><p class="career__description">参与开发国产工业控制系统的通信模块，通过 Modbus/TCP 并发采集多台设备的数据，支持异构设备接入和产线数据传输。</p></article></li></ol></section><section aria-labelledby="skills-title" class="profile-section" id="skills"><header class="profile-section__head"><h2 id="skills-title">技术技能</h2><p class="m-text single-line-intro"><span class="single-line-intro__full">能够独立完成数据处理、建模与结果可视化，也能参与 Web 开发、测试和部署。</span><span class="single-line-intro__short">数据处理、建模可视化、Web 开发、测试部署</span></p></header><div class="skill-directory"><h3 id="skill-title-1">机器学习与深度学习</h3><div aria-labelledby="skill-title-1" class="skill-detail" id="skill-detail-1" role="region"><ul><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li></ul><p>熟悉回归、决策树、随机森林和支持向量机，能训练和评估深度学习模型。在电厂项目中，用 PyTorch 构建时序 Transformer，预测管道位移的变化趋势。</p></div><h3 id="skill-title-2">数据分析与可视化</h3><div aria-labelledby="skill-title-2" class="skill-detail" id="skill-detail-2" role="region"><ul><li>NumPy</li><li>Pandas</li><li>Matplotlib</li></ul><p>清洗传感器数据，去噪后按滑动窗口切分序列、构造特征，再把预测曲线与实测曲线画在一起，检查模型在哪些时段偏离了实际趋势。</p></div><h3 id="skill-title-3">计算机视觉与生成式 AI</h3><div aria-labelledby="skill-title-3" class="skill-detail" id="skill-detail-3" role="region"><ul><li>OpenCV</li><li>Stable Diffusion</li><li>xFormers</li></ul><p>为分类、检测和分割任务做图像增广。在 Linux 上部署 Stable Diffusion，结合 xFormers 和采样参数调优，降低显存占用、缩短生成时间。</p></div><h3 id="skill-title-4">智能体与提示词</h3><div aria-labelledby="skill-title-4" class="skill-detail" id="skill-detail-4" role="region"><ul><li>Agent</li><li>工具调用</li><li>提示词</li></ul><p>搭建 Agent 工作流，用提示词明确任务、工具参数和输出格式，把工具返回的数据交给下一步处理。熟悉智能体框架，也学习过技能开发。</p></div><h3 id="skill-title-5">软件开发与数据库</h3><div aria-labelledby="skill-title-5" class="skill-detail" id="skill-detail-5" role="region"><ul><li>Python</li><li>C/C++</li><li>Java</li><li>MySQL</li></ul><p>主要使用 Python，也熟悉 C/C++、Java 和前端开发。能设计数据表、编写存储过程，在 NDF 数据采集系统中用分表和复合索引优化查询。</p></div><h3 id="skill-title-6">测试、系统与部署</h3><div aria-labelledby="skill-title-6" class="skill-detail" id="skill-detail-6" role="region"><ul><li>Linux</li><li>自动化压测</li><li>腾讯云</li></ul><p>开展黑盒与白盒测试，编写脚本配置 Linux 环境，并在腾讯云服务器上部署应用。在语音识别后端项目中，用自动化压测和监控检查高并发下的性能。</p></div></div></section>
 <section data-8b-section="archive" id="archive">
 <div class="archive__stage">
 <header class="archive__head">
@@ -809,6 +922,54 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
       requestAnimationFrame(() => window.refreshScroll?.());
     });
   });
+
+  // Without scripting all skills remain readable in document order.
+  const directory = document.querySelector(".skill-directory");
+  const buttons = [...directory.querySelectorAll("h3")].map(heading => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = heading.textContent;
+    button.setAttribute("aria-controls", heading.nextElementSibling.id);
+    heading.replaceChildren(button);
+    return button;
+  });
+  const compactSkills = matchMedia("(max-width: 799px)");
+  let currentSkill = buttons[0];
+  function selectSkill(selected) {
+    currentSkill = selected;
+    for (const button of buttons) {
+      const active = button === selected;
+      button.setAttribute("aria-expanded", String(active));
+      button.setAttribute("aria-disabled", String(active && !compactSkills.matches));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = !active;
+    }
+  }
+  buttons.forEach((button, i) => {
+    button.addEventListener("click", () => {
+      if (button === currentSkill && !compactSkills.matches) return;
+      selectSkill(button === currentSkill ? null : button);
+      requestAnimationFrame(() => {
+        window.refreshScroll?.();
+        if (!compactSkills.matches || currentSkill !== button) return;
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        const top = button.getBoundingClientRect().top - nav.offsetHeight - 12;
+        const bottom = panel.getBoundingClientRect().bottom - innerHeight + 12;
+        if (top >= 0 && bottom <= 0) return;
+        const target = window.scrollY + Math.min(top, Math.max(0, bottom));
+        if (window.lenis) window.lenis.scrollTo(target, { immediate: true });
+        else window.scrollTo(0, target);
+      });
+    });
+    button.addEventListener("keydown", event => {
+      const keys = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: buttons.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      buttons[(keys[event.key] + buttons.length) % buttons.length].focus();
+    });
+  });
+  compactSkills.addEventListener("change", () => selectSkill(currentSkill || buttons[0]));
+  selectSkill(currentSkill);
+  directory.classList.add("is-ready");
 
   const initialHash = window.location.hash;
   const target = document.getElementById(initialHash.slice(1));

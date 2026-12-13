@@ -231,7 +231,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 .profile-grid { display: grid; gap: 1px; border: 1px solid var(--color-2); background: var(--color-2); }
 .profile-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .profile-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.profile-card, .profile-disclosure { background: var(--light-surface); padding: clamp(1rem, 2.2vw, 2rem); }
+.profile-card { background: var(--light-surface); padding: clamp(1rem, 2.2vw, 2rem); }
 .profile-card h3, .profile-card h4, .profile-timeline h3 {
   font-size: clamp(1.15rem, 1.9vw, 1.65rem);
   line-height: 1.35;
@@ -250,20 +250,112 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 .research-record, .research-record .profile-card { background: #000; }
 .research-record .profile-card p { color: var(--color-11); }
 .research-record .profile-grid { background: #6b6b6b; border-color: #6b6b6b; }
-.profile-disclosure { margin-top: 1rem; border: 1px solid var(--color-2); }
-.profile-disclosure summary { cursor: pointer; font-weight: 650; }
+#education {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+  border-bottom: none;
+}
+#education .profile-section__head {
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  gap: 1.3rem;
+}
+#education .profile-section__head p { max-width: 20em; text-wrap: balance; }
+.education-stats {
+  display: flex;
+  gap: clamp(2.25rem, 5vw, 5rem);
+  margin-top: clamp(.5rem, 2vw, 2rem);
+}
+.education-stats > div { display: flex; flex-direction: column-reverse; gap: .7rem; }
+.education-stats dt, .education-path__stage {
+  color: var(--color-10);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+.education-stats dd {
+  font-size: clamp(3.25rem, 5.4vw, 5.5rem);
+  font-stretch: 75%;
+  line-height: .95;
+  font-weight: 420;
+}
+.education-stats dd span {
+  color: var(--color-10);
+  font-size: .45em;
+  margin-left: .14em;
+}
+.education-path { --indent: clamp(1.8rem, 3vw, 3rem); padding: .4rem 0 0 .5rem; }
+.education-path > li { position: relative; padding-left: var(--indent); }
+.education-path > li:first-child { padding-bottom: clamp(2.75rem, 4vw, 4.25rem); }
+.education-path > li:first-child::before {
+  content: "";
+  position: absolute;
+  top: .75rem;
+  left: -1px;
+  height: 100%;
+  width: 2px;
+  background: linear-gradient(var(--color-6), var(--color-7), var(--color-9));
+}
+.education-path > li::after {
+  content: "";
+  position: absolute;
+  left: -.46rem;
+  top: .29rem;
+  width: .92rem;
+  height: .92rem;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  background: var(--light-surface);
+}
+.education-path > li:first-child::after { background: currentColor; }
+.education-path h3 {
+  font-size: clamp(1.7rem, 2.8vw, 2.75rem);
+  line-height: 1.2;
+  margin: .55rem 0 .45rem;
+}
+.education-path .m-text { color: var(--color-10); }
+.education-courses { margin-top: .55rem; }
+.education-courses summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+  min-height: 44px;
+}
+.education-courses summary::-webkit-details-marker { display: none; }
+.education-courses summary::after {
+  content: "";
+  width: .9rem;
+  height: .9rem;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+}
+.education-courses[open] summary::after { background-size: 100% 2px, 0 0; }
 .profile-courses {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2rem;
-  margin-top: .9rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .9rem 2rem;
+  margin-top: 1rem;
+  max-width: 48rem;
+  font-size: .95rem;
 }
-.profile-courses li {
-  display: flex;
-  justify-content: space-between;
-  gap: .75rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--color-2) 22%, transparent);
-  padding: .55rem 0;
+.profile-courses li { display: flex; align-items: baseline; gap: .65rem; }
+.profile-courses li::before {
+  content: "";
+  flex: 1;
+  border-bottom: 1px dotted #bcb6c6;
+  transform: translateY(-.25em);
+}
+.profile-courses span { order: -1; color: var(--color-10); }
+.profile-courses strong { font-variant-numeric: tabular-nums; }
+@media (max-width: 799px) {
+  #education { grid-template-columns: minmax(0, 1fr); }
+  #education .profile-section__head { gap: 1rem; }
+  .education-path .m-text { font-size: 1rem; }
 }
 #experience { color: var(--color-1); background: var(--color-2); }
 #experience .m-text, #experience .profile-card__meta, #experience .profile-list { color: var(--color-11); }
@@ -338,7 +430,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   #voices .voices__halo { height: clamp(300px, 85vw, 420px); }
   #voices .voices__portrait { width: min(62vw, 320px); }
   .profile-section__head, .profile-grid--two, .profile-grid--three,
-  .profile-courses, .profile-timeline > li { grid-template-columns: minmax(0, 1fr); }
+  .profile-timeline > li { grid-template-columns: minmax(0, 1fr); }
 }
 </style></head>
 <body class="m-text">
@@ -397,7 +489,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <li><span class="m-text-6">4</span><span class="m-text-4">实习经历</span></li>
 </ul>
 </div>
-</section><section aria-labelledby="education-title" class="profile-section" id="education"><header class="profile-section__head"><h2 id="education-title">教育背景</h2><p class="m-text">本科主修软件工程，推免后将继续学习控制工程。</p></header><div class="profile-grid profile-grid--two"><article class="profile-card"><p class="profile-card__meta">本科 · 2023.09–2027.06（预计）</p><h3>河南工业大学</h3><p>软件工程 · GPA 4.13/5.0 · 专业排名 1/268</p></article><article class="profile-card"><p class="profile-card__meta">推免去向</p><h3>华中科技大学</h3><p>控制工程</p></article></div><details class="profile-disclosure"><summary>查看主修课程及成绩</summary><ul class="profile-courses"><li><span>程序设计基础</span><strong>97</strong></li><li><span>Java Web 应用程序开发</span><strong>98</strong></li><li><span>软件测试</span><strong>95</strong></li><li><span>线性代数</span><strong>97</strong></li><li><span>机器学习</span><strong>94</strong></li><li><span>面向对象程序设计</span><strong>91</strong></li><li><span>概率论与数理统计</span><strong>93</strong></li><li><span>文献检索</span><strong>95</strong></li><li><span>电路与电子技术</span><strong>93</strong></li><li><span>Linux 基础与应用</span><strong>94</strong></li><li><span>大学物理 A（二）</span><strong>98</strong></li></ul></details></section>
+</section><section aria-labelledby="education-title" class="profile-section" id="education"><header class="profile-section__head"><h2 id="education-title">教育背景</h2><p class="m-text">本科就读于河南工业大学，已推免至华中科技大学。</p><dl class="education-stats"><div><dt>本科 GPA</dt><dd>4.13<span>/5.0</span></dd></div><div><dt>专业排名</dt><dd>1<span>/268</span></dd></div></dl></header><ol class="education-path"><li><p class="education-path__stage">本科 · 2023.09–2027.06</p><h3>河南工业大学</h3><p class="m-text">软件工程</p><details class="education-courses"><summary><span class="m-link">主修课程及成绩</span></summary><ul class="profile-courses"><li><span>程序设计基础</span><strong>97</strong></li><li><span>Java Web 应用程序开发</span><strong>98</strong></li><li><span>软件测试</span><strong>95</strong></li><li><span>线性代数</span><strong>97</strong></li><li><span>机器学习</span><strong>94</strong></li><li><span>面向对象程序设计</span><strong>91</strong></li><li><span>概率论与数理统计</span><strong>93</strong></li><li><span>文献检索</span><strong>95</strong></li><li><span>电路与电子技术</span><strong>93</strong></li><li><span>Linux 基础与应用</span><strong>94</strong></li><li><span>大学物理 A（二）</span><strong>98</strong></li></ul></details></li><li><p class="education-path__stage">硕士 · 推免</p><h3>华中科技大学</h3><p class="m-text">人工智能与自动化学院 · 控制工程</p></li></ol></section>
 <section data-8b-section="lineup" id="lineup">
 <div class="lineup__stage">
 <header class="lineup__head">
@@ -553,7 +645,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text">欢迎通过 <a class="m-link" href="https://github.com/BoomShuai?tab=repositories">GitHub</a> 了解我的项目。</p>
 </div>
 <div class="faq__list" data-8b-items=":scope &gt; details">
-<details class="faq__item"><summary>接下来打算学习什么？</summary><p class="m-text">本科预计于 2027 年 6 月毕业，推免去向是华中科技大学控制工程。</p></details>
+<details class="faq__item"><summary>接下来打算学习什么？</summary><p class="m-text">我将于 2027 年 6 月本科毕业，之后到华中科技大学攻读控制工程硕士。</p></details>
 <details class="faq__item"><summary>VAT-Former 做了什么？</summary><p class="m-text">研究利用变分模态分解与时序 Transformer 预测火电厂管道位移，关注长序列信号中的趋势。正式发表版署名为第三作者。</p></details>
 <details class="faq__item"><summary>VAT-Operator 做了什么？</summary><p class="m-text">这份第一作者研究稿件关注锅炉管系热膨胀，将傅里叶层与物理先验用于无网格时空预测。</p></details>
 <details class="faq__item"><summary>如何了解我的代码？</summary><p class="m-text">联系区的 GitHub 链接可查看我的公开仓库。</p></details>

@@ -127,27 +127,15 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 #archive .archive__photo img, #archive .archive__photo .archive__light img {
   display: block;
   box-sizing: border-box;
+  background: #fff;
   padding: clamp(.6rem, 1.2vw, 1.25rem);
   object-fit: contain;
 }
-#archive .archive__heat { filter: none; }
+#archive:not(.is-scanning) .archive__heat { filter: none; }
 #archive .archive__item { gap: 1.1rem; }
 #archive.is-scanning .archive__track { padding-inline: var(--space-1); }
 #archive.is-scanning .archive__photo {
   height: min(calc(100cqh - 7rem), calc(69vw / (var(--archive-r))), 38rem);
-}
-#archive.is-scanning .archive__light { display: none; }
-#archive.is-scanning .archive__scanner::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 12% 0;
-  width: 2rem;
-  background: linear-gradient(90deg, #50dbe929, transparent);
-}
-#archive.is-scanning .archive__scanner {
-  border: 0;
-  width: 1px;
-  background: linear-gradient(#78e4ea, #78e4ea66 70%, transparent 88%);
 }
 @media (max-width: 799px) {
   #archive.is-scanning .archive__photo { height: min(calc(100cqh - 7rem), calc((100vw - 2 * var(--space-1)) / (var(--archive-r)))); }
@@ -813,7 +801,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text">EAAI · 2026　<a class="m-link" href="https://doi.org/10.1016/j.engappai.2026.114338">VAT-Former 论文 ↗</a><br/>火电厂管道位移预测，点击查看高清原图。</p>
 </header>
 <div class="archive__window">
-<div aria-hidden="true" class="archive__scanner"></div>
+<div aria-hidden="true" class="archive__scanner"><span class="m-text-4">伪彩</span><span class="m-text-4">原色</span></div>
 <ul class="archive__track" data-8b-items=":scope &gt; li">
 <li class="archive__item" style="--archive-r: 1835 / 919"><a aria-label="在新标签页查看图 2，VAT-Former 网络架构" class="archive__photo" href="assets/research/vat-fig-02.jpg" rel="noopener" target="_blank"><img alt="从 F-SE、分块线性嵌入到注意力层和预测头的完整网络结构" class="archive__heat" height="919" loading="lazy" src="assets/research/vat-fig-02.jpg" width="1835"/><span aria-hidden="true" class="archive__light"><img alt="" height="919" loading="lazy" src="assets/research/vat-fig-02.jpg" width="1835"/></span></a><div class="archive__caption"><h3><span>FIG. 02</span>VAT-Former 网络架构</h3><p>多尺度卷积提取位移特征，交叉注意力将位移变化与时间信息关联起来。</p></div></li>
 <li class="archive__item" style="--archive-r: 1835 / 795"><a aria-label="在新标签页查看图 3，电厂现场与数字孪生" class="archive__photo" href="assets/research/vat-fig-03.jpg" rel="noopener" target="_blank"><img alt="电厂监测点、采集装置、现场图像和三维管道监测平台" class="archive__heat" height="795" loading="lazy" src="assets/research/vat-fig-03.jpg" width="1835"/><span aria-hidden="true" class="archive__light"><img alt="" height="795" loading="lazy" src="assets/research/vat-fig-03.jpg" width="1835"/></span></a><div class="archive__caption"><h3><span>FIG. 03</span>电厂现场与数字孪生</h3><p>监测装置记录管道测点的移动，数字孪生平台展示各测点的位移预测。</p></div></li>

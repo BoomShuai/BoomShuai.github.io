@@ -101,11 +101,21 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
   overflow-wrap: anywhere;
 }
 .artwork-credit a { text-underline-offset: .18em; }
-#archive .archive__caption .artwork-credit, #nights .artwork-credit {
+#archive .archive__caption .artwork-credit {
   font-size: .75rem;
   line-height: 1.35;
 }
-#nights .artwork-credit { margin-top: -.65rem; }
+/* Keep the sweep on the project covers without obscuring the full photograph. */
+#nights .night__photo .m-photo-heat__img { filter: none; }
+#nights .night__photo .m-photo-heat__band { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  #nights .night__photo .m-photo-heat__band {
+    display: block;
+    opacity: .5;
+    mask-image: linear-gradient(transparent 25%, black 50%, transparent 75%);
+  }
+  #nights .night__photo .m-photo-heat__visible { filter: brightness(1.35) saturate(1.25); }
+}
 #archive .archive__photo { background: #f5f6f8; }
 #archive .archive__photo img { display: block; object-fit: contain; }
 #archive .archive__photo .archive__light img { object-fit: contain; }
@@ -724,7 +734,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">工业 AI · 国家级课题</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:8">能源装备智能预测研究</h3>
 <p class="m-text">面向电厂运行安全，预测高压热力管道的位移趋势，为设备预警提供依据。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="锅炉管道旁安装的在线位移监测设备" class="m-photo-heat__img" height="468" loading="lazy" src="assets/research/field-installation.jpg" width="660"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="468" loading="lazy" src="assets/research/field-installation.jpg" width="660"/></span></figure><p class="artwork-credit">现场照片 · 智眸慧联项目答辩材料</p>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="蒸汽动力厂内交错的管道与机械设备" class="m-photo-heat__img" height="1080" loading="lazy" src="assets/research/steam-plant.jpg" width="1440"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="1080" loading="lazy" src="assets/research/steam-plant.jpg" width="1440"/></span></figure>
 <dl class="night__times"><div><dt class="m-text-4">数据</dt><dd>用 Pandas 清洗运行数据，结合 OpenCV 提取三维特征。</dd></div><div><dt class="m-text-4">建模</dt><dd>基于 PyTorch 开发 VMD–Transformer，用多头自注意力建模非线性位移。</dd></div><div><dt class="m-text-4">调优</dt><dd>评估和调整 VMD 的分解层数与惩罚因子。</dd></div><div><dt class="m-text-4">部署</dt><dd>通过 TensorRT 量化加速，在 NVIDIA Jetson 上实现实时预测。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
@@ -732,7 +742,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">生成式 AI · 推理优化</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:7">AIGC 图像生成与控制</h3>
 <p class="m-text">优化扩散模型的显存占用和采样，在保留图像细节的同时减少生成所需的迭代。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="Stable Diffusion 生成的山谷与河流场景" class="m-photo-heat__img" height="1024" loading="lazy" src="assets/research/stable-diffusion-output.jpg" width="1024"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="1024" loading="lazy" src="assets/research/stable-diffusion-output.jpg" width="1024"/></span></figure><p class="artwork-credit"><a href="https://commons.wikimedia.org/wiki/File:Late_Afternoon_Cloudy_Valley_(SD3.5).webp">公开生成样例 · VulcanSphere</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></p>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="蓝紫色粒子逐渐汇聚成的人像侧影" class="m-photo-heat__img" height="1080" loading="lazy" src="assets/research/digital-portrait.jpg" width="1440"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="1080" loading="lazy" src="assets/research/digital-portrait.jpg" width="1440"/></span></figure>
 <dl class="night__times"><div><dt class="m-text-4">部署</dt><dd>搭建 Stable Diffusion 推理环境，集成 xFormers 与 CUDA。</dd></div><div><dt class="m-text-4">采样</dt><dd>调整 DPM++ 2M Karras 参数，配合提示词优化控制生成结果。</dd></div><div><dt class="m-text-4">成效</dt><dd>将单张高清图像的迭代从 50 步减少到 20–25 步。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
@@ -740,7 +750,7 @@ main :is(h2, h3).m-text-2, #voices .voices__quote {
 <p class="m-text-4">数据工程 · 查询性能</p>
 <h3 class="m-text-6 night__name" data-8b-motion="rise" style="--len:11">NDF 数据采集系统</h3>
 <p class="m-text">把多平台公开数据整合到统一的采集、存储与分析流程中。</p>
-<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="MySQL Workbench 的 SQL 编辑器与查询结果" class="m-photo-heat__img" height="479" loading="lazy" src="assets/research/mysql-workbench.jpg" width="641"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="479" loading="lazy" src="assets/research/mysql-workbench.jpg" width="641"/></span></figure><p class="artwork-credit"><a href="https://commons.wikimedia.org/wiki/File:MySQL_Workbench_editor_screenshot.jpg">工具界面参考 · MySQL</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+<figure class="m-photo-heat night__photo" data-8b-motion="scan"><img alt="网络机柜中整齐排列的交换机和数据线" class="m-photo-heat__img" height="1080" loading="lazy" src="assets/research/network-rack.jpg" width="1440"/><span aria-hidden="true" class="m-photo-heat__band"><img alt="" class="m-photo-heat__visible" height="1080" loading="lazy" src="assets/research/network-rack.jpg" width="1440"/></span></figure>
 <dl class="night__times"><div><dt class="m-text-4">整合</dt><dd>将不同平台的字段映射为标准化 JSON 模型。</dd></div><div><dt class="m-text-4">存储</dt><dd>通过 MySQL 分表与复合索引优化查询，并开发可视化监控面板。</dd></div><div><dt class="m-text-4">成效</dt><dd>百万级数据查询的响应时间缩短 53%。</dd></div></dl>
 <span aria-hidden="true" class="m-grain"></span>
 </li>
